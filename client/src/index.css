@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #0B1C2D;
+  --color-secondary: #2ECC71;
+  --color-accent: #F5B041;
+  --bg-gradient-start: #f8fafc;
+  --bg-gradient-mid: #e0f2fe;
+  --bg-gradient-end: #f0f9ff;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --shadow-soft: 0 8px 32px rgba(11, 28, 45, 0.08);
+  --font-sans: 'Poppins', 'Inter', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Fallback: always show background and text (fixes blank white if Tailwind fails) */
+body {
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  background: linear-gradient(-45deg, #f8fafc, #e0f2fe, #dbeafe, #f0f9ff);
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+  color: #0B1C2D;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Animated gradient background */
+.bg-animated-gradient {
+  background: linear-gradient(
+    -45deg,
+    var(--bg-gradient-start),
+    var(--bg-gradient-mid),
+    #dbeafe,
+    var(--bg-gradient-end)
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Glass card */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Input focus ring */
+input:focus, select:focus, button:focus-visible {
+  outline: none;
+}
