@@ -13,7 +13,7 @@
     "install:all": "npm install && cd client && npm install"
   },
   "engines": {
-    "node": ">=18"
+    "node": "20.x"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
